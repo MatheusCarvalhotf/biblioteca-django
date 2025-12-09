@@ -1,0 +1,23 @@
+{% extends 'livros/base.html' %}
+
+{% block title %}Deletar Autor{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; text-align: center; margin: 50px auto; padding: 30px; background: #fff3cd; border-radius: 10px; border: 2px solid #ffc107;">
+    <h2 style="color: #856404;">⚠️ Confirmar Exclusão</h2>
+    <p style="font-size: 1.2em; margin: 20px 0; color: #856404;">
+        Tem certeza que deseja deletar o autor <strong>{{ autor.nome }}</strong>?
+    </p>
+    <p style="color: #dc3545; font-weight: 600;">
+        ⚠️ Atenção: Todos os livros deste autor também serão deletados!
+    </p>
+    
+    <form method="POST" style="margin-top: 30px;">
+        {% csrf_token %}
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <button type="submit" class="btn btn-danger">🗑️ Sim, Deletar</button>
+            <a href="{% url 'lista_autores' %}" class="btn btn-secondary">❌ Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

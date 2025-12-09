@@ -1,0 +1,34 @@
+{% extends 'livros/base.html' %}
+
+{% block title %}Início - Sistema de Biblioteca{% endblock %}
+
+{% block content %}
+<h2>Bem-vindo ao Sistema de Biblioteca</h2>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>{{ total_livros }}</h3>
+        <p>Total de Livros</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>{{ total_autores }}</h3>
+        <p>Total de Autores</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>{{ livros_disponiveis }}</h3>
+        <p>Livros Disponíveis</p>
+    </div>
+</div>
+
+<div style="margin-top: 30px;">
+    <h3>Ações Rápidas</h3>
+    <div style="display: flex; gap: 15px; margin-top: 15px; flex-wrap: wrap;">
+        <a href="{% url 'criar_livro' %}" class="btn btn-primary">➕ Novo Livro</a>
+        <a href="{% url 'criar_autor' %}" class="btn btn-success">➕ Novo Autor</a>
+        <a href="{% url 'lista_livros' %}" class="btn btn-secondary"> Ver Todos os Livros</a>
+        <a href="{% url 'lista_autores' %}" class="btn btn-secondary"> Ver Todos os Autores</a>
+    </div>
+</div>
+{% endblock %}

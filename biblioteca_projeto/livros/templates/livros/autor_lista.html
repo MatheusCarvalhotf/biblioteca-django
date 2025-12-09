@@ -1,0 +1,42 @@
+{% extends 'livros/base.html' %}
+
+{% block title %}Autores - Sistema de Biblioteca{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2> Lista de Autores</h2>
+    <a href="{% url 'criar_autor' %}" class="btn btn-success">➕ Novo Autor</a>
+</div>
+
+{% if autores %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Nacionalidade</th>
+            <th>Data de Nascimento</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for autor in autores %}
+        <tr>
+            <td>{{ autor.id }}</td>
+            <td>{{ autor.nome }}</td>
+            <td>{{ autor.nacionalidade }}</td>
+            <td>{{ autor.data_nascimento|date:"d/m/Y" }}</td>
+            <td class="actions">
+                <a href="{% url 'editar_autor' autor.id %}" class="btn btn-warning">✏️ Editar</a>
+                <a href="{% url 'deletar_autor' autor.id %}" class="btn btn-danger">🗑️ Deletar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="text-align: center; padding: 40px; color: #666;">
+    Nenhum autor cadastrado ainda. Clique em "Novo Autor" para começar!
+</p>
+{% endif %}
+{% endblock %}

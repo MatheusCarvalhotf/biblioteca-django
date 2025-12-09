@@ -1,0 +1,56 @@
+{% extends 'livros/base.html' %}
+
+{% block title %}Livros - Sistema de Biblioteca{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>    Lista de Livros</h2>
+    <a href="{% url 'criar_livro' %}" class="btn btn-primary">➕ Novo Livro</a>
+</div>
+
+{% if livros %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>ISBN</th>
+            <th>Categoria</th>
+            <th>Ano</th>
+            <th>Páginas</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for livro in livros %}
+        <tr>
+            <td>{{ livro.id }}</td>
+            <td><strong>{{ livro.titulo }}</strong></td>
+            <td>{{ livro.autor.nome }}</td>
+            <td>{{ livro.isbn }}</td>
+            <td>{{ livro.get_categoria_display }}</td>
+            <td>{{ livro.ano_publicacao }}</td>
+            <td>{{ livro.paginas }}</td>
+            <td>
+                {% if livro.disponivel %}
+                <span class="badge badge-success">✓ Disponível</span>
+                {% else %}
+                <span class="badge badge-danger">✗ Indisponível</span>
+                {% endif %}
+            </td>
+            <td class="actions">
+                <a href="{% url 'editar_livro' livro.id %}" class="btn btn-warning">✏️ Editar</a>
+                <a href="{% url 'deletar_livro' livro.id %}" class="btn btn-danger">🗑️ Deletar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="text-align: center; padding: 40px; color: #666;">
+    Nenhum livro cadastrado ainda. Clique em "Novo Livro" para começar!
+</p>
+{% endif %}
+{% endblock %}
